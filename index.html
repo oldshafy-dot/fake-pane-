@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIM Core — Shafay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08060b;color:#fff;font-family:Inter,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
+button,input{font:inherit}.screen{width:min(1000px,96vw);min-height:560px;border:1px solid #34233f;border-radius:18px;overflow:hidden;background:#0e0b12;box-shadow:0 25px 80px #000}
+.banner{height:54px;background:#000;display:flex;align-items:center;padding:0 22px;font-weight:800;letter-spacing:2px}.purple{color:#a855f7}
+.entry{min-height:506px;display:grid;place-items:center}.entrybox{text-align:center;width:min(420px,90%)}.entrybox h1{font-size:38px;margin:0 0 8px}.entrybox p{color:#9d94a5}.entrybox input{width:100%;padding:14px 16px;border:1px solid #3a2a43;border-radius:10px;background:#151019;color:#fff;outline:none}.btn{margin-top:12px;width:100%;padding:14px;border:0;border-radius:10px;background:#a855f7;color:#fff;font-weight:800;cursor:pointer}
+.panel{display:none;min-height:506px;grid-template-columns:190px 1fr}.side{border-right:1px solid #302337;padding:18px}.brand{font-size:24px;font-weight:900;margin-bottom:24px}.nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#ddd;padding:11px 12px;border-radius:9px;cursor:pointer}.nav button.active{background:#fff;color:#000}.content{padding:24px}.top{display:flex;justify-content:space-between;align-items:center}.top h2{margin:0}.card{margin-top:18px;border:1px solid #302337;border-radius:12px;padding:18px;background:#120e16}.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #241b2b}.row:last-child{border:0}.switch{width:44px;height:24px;border-radius:20px;background:#33283a;padding:3px}.switch.on{background:#a855f7}.knob{width:18px;height:18px;border-radius:50%;background:#fff}.switch.on .knob{margin-left:20px}.slider{width:55%;accent-color:#a855f7}
+@media(max-width:700px){.panel{grid-template-columns:150px 1fr}.content{padding:16px}}
+</style>
+</head>
+<body>
+<div class="screen">
+<div class="banner">SHAFAY</div>
+<section class="entry" id="entry"><div class="entrybox"><h1>AIM <span class="purple">Core</span></h1><p>Visual demo interface</p><input id="name" placeholder="Enter anything"><button class="btn" onclick="openPanel()">Continue</button></div></section>
+<section class="panel" id="panel"><aside class="side"><div class="brand">AIM <span class="purple">Core</span></div><div class="nav">
+<button class="active" onclick="tab(this,'Aimbot')">Aimbot</button><button onclick="tab(this,'Visuals')">Visuals</button><button onclick="tab(this,'Weapon')">Weapon</button><button onclick="tab(this,'Misc')">Misc</button><button onclick="tab(this,'Settings')">Settings</button><button onclick="tab(this,'Account')">Account</button></div></aside>
+<main class="content"><div class="top"><h2 id="title">Aimbot</h2><span class="purple">DEMO</span></div><div class="card" id="card"></div></main></section>
+</div>
+<script>
+const data={Aimbot:['Enable Aimbot','Silent Aim','Target Lock','FOV'],Visuals:['ESP Preview','Skeleton Preview','Name Tags','Distance'],Weapon:['Recoil Preview','Weapon Info','Crosshair Preview','Auto Reload (visual)'],Misc:['FPS Display','Watermark','Panel Animation','Notifications'],Settings:['Landscape UI','Purple Theme','Panel Opacity','Reset Demo'],Account:['Demo Account','Session Status','Version 1.0.0','Visual-only mode']};
+function openPanel(){document.getElementById('entry').style.display='none';document.getElementById('panel').style.display='grid';render('Aimbot')}
+function tab(el,t){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));el.classList.add('active');render(t)}
+function render(t){document.getElementById('title').textContent=t;document.getElementById('card').innerHTML=data[t].map((x,i)=>'<div class="row"><span>'+x+'</span>'+(i===3&&t!=='Account'?'<input class="slider" type="range" value="65">':'<div class="switch '+(i===0?'on':'')+'" onclick="this.classList.toggle(\'on\')"><div class="knob"></div></div>')+'</div>').join('')}
+render('Aimbot');
+</script>
+</body></html>
