@@ -1,6 +1,8 @@
 name: Build AIM Core iOS dylib
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -13,12 +15,7 @@ jobs:
           set -e
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           mkdir -p build/AIMCoreDemo.dylib
-          clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=15.0 \
-            -fobjc-arc -dynamiclib \
-            -framework Foundation -framework UIKit \
-            -install_name "@rpath/AIMCoreDemo.dylib" \
-            -o build/AIMCoreDemo.dylib/AIMCoreDemo \
-            src/AIMCoreDemo.m
+          clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=15.0             -fobjc-arc -dynamiclib             -framework Foundation -framework UIKit             -install_name "@rpath/AIMCoreDemo.dylib"             -o build/AIMCoreDemo.dylib/AIMCoreDemo             src/AIMCoreDemo.m
           cp Info.plist build/AIMCoreDemo.dylib/Info.plist
           file build/AIMCoreDemo.dylib/AIMCoreDemo
       - name: Package artifact
