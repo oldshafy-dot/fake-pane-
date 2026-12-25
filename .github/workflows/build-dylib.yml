@@ -1,0 +1,31 @@
+name: Build AIM Core iOS dylib
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iOS dynamic library
+        run: |
+          set -e
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          mkdir -p build/AIMCoreDemo.dylib
+          clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=15.0 \
+            -fobjc-arc -dynamiclib \
+            -framework Foundation -framework UIKit \
+            -install_name "@rpath/AIMCoreDemo.dylib" \
+            -o build/AIMCoreDemo.dylib/AIMCoreDemo \
+            src/AIMCoreDemo.m
+          cp Info.plist build/AIMCoreDemo.dylib/Info.plist
+          file build/AIMCoreDemo.dylib/AIMCoreDemo
+      - name: Package artifact
+        run: |
+          cd build
+          zip -r AIMCoreDemo-unsigned.zip AIMCoreDemo.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AIMCoreDemo-unsigned
+          path: build/AIMCoreDemo-unsigned.zip
